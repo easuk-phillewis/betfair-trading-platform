@@ -1,0 +1,1142 @@
+// Betfair Trading Platform: Prisma schema (Prisma 7.10.1, PostgreSQL 18)
+//
+// IMPORTANT: the SQL files in prisma/migrations are the source of truth for the
+// database. They create things Prisma cannot model: monthly partitions, check
+// constraints, partial and expression indexes, triggers, functions, roles, row-level
+// security and views. This file mirrors the tables and columns so the Prisma client
+// and types match. When you change the database, change the SQL migration first,
+// then update this file to match.
+//
+// Do NOT run `prisma migrate dev` or `prisma db push` against this database. They would
+// try to "fix" partitions and objects Prisma does not know about. Create new migrations
+// by hand (new folder under prisma/migrations with a migration.sql) and apply with
+// `prisma migrate deploy`.
+//
+// The database URL lives in prisma.config.ts (Prisma 7), not in this file.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ====================================================================
+// Enums
+// ====================================================================
+
+enum Sport {
+  FOOTBALL
+  HORSE_RACING
+
+  @@map("sport")
+}
+
+enum CompetitionKind {
+  FOOTBALL_LEAGUE
+  RACECOURSE
+
+  @@map("competition_kind")
+}
+
+enum EventStatus {
+  SCHEDULED
+  STARTED
+  COMPLETED
+  POSTPONED
+  ABANDONED
+  CANCELLED
+
+  @@map("event_status")
+}
+
+enum MarketType {
+  MATCH_ODDS
+  WIN
+
+  @@map("market_type")
+}
+
+enum MarketStatus {
+  OPEN
+  SUSPENDED
+  CLOSED
+
+  @@map("market_status")
+}
+
+enum SelectionStatus {
+  ACTIVE
+  WINNER
+  LOSER
+  REMOVED
+  VOID
+
+  @@map("selection_status")
+}
+
+enum SelectionRole {
+  HOME
+  AWAY
+  DRAW
+  RUNNER
+
+  @@map("selection_role")
+}
+
+enum ParticipantKind {
+  TEAM
+  HORSE
+
+  @@map("participant_kind")
+}
+
+enum DataSource {
+  ODDSCHECKER
+  BETFAIR
+
+  @@map("data_source")
+}
+
+enum AliasSource {
+  ODDSCHECKER
+  BETFAIR
+  MANUAL
+
+  @@map("alias_source")
+}
+
+enum MatchOrigin {
+  RULE
+  AI
+  MANUAL
+
+  @@map("match_origin")
+}
+
+enum MatchEntity {
+  EVENT
+  SELECTION
+
+  @@map("match_entity")
+}
+
+enum MatchStatus {
+  PENDING
+  AUTO_ACCEPTED
+  CONFIRMED
+  REJECTED
+
+  @@map("match_status")
+}
+
+enum PriceState {
+  PRICED
+  SUSPENDED
+  NO_PRICE
+
+  @@map("price_state")
+}
+
+enum RunStatus {
+  RUNNING
+  SUCCESS
+  PARTIAL
+  FAILED
+
+  @@map("run_status")
+}
+
+enum RunTrigger {
+  SCHEDULED
+  MANUAL
+
+  @@map("run_trigger")
+}
+
+enum CollectionErrorType {
+  BLOCKED
+  TIMEOUT
+  LAYOUT_CHANGED
+  NO_DATA
+  AUTH
+  RATE_LIMIT
+  OTHER
+
+  @@map("collection_error_type")
+}
+
+enum StrategyStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+
+  @@map("strategy_status")
+}
+
+enum VersionOrigin {
+  USER
+  AI_DRAFT
+
+  @@map("version_origin")
+}
+
+enum FillModel {
+  CONSERVATIVE
+  STANDARD
+  OPTIMISTIC
+
+  @@map("fill_model")
+}
+
+enum StakeMode {
+  FIXED
+  PERCENT_OF_BANK
+
+  @@map("stake_mode")
+}
+
+enum UnmatchedPolicy {
+  UNHEDGED_RESULT
+
+  @@map("unmatched_policy")
+}
+
+enum JobType {
+  BACKTEST
+  SCRAPE_NOW
+  REMATCH
+  AI_MATCH_SUGGEST
+  AI_EXPLAIN_BACKTEST
+  AI_BUILD_STRATEGY
+  AI_DAILY_SUMMARY
+  SETTLE_PENDING
+
+  @@map("job_type")
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+
+  @@map("job_status")
+}
+
+enum SignalSource {
+  BACKTEST
+  LIVE
+
+  @@map("signal_source")
+}
+
+enum TradeMode {
+  BACKTEST
+  PAPER
+
+  @@map("trade_mode")
+}
+
+enum TradeStatus {
+  OPEN
+  HEDGED
+  UNHEDGED
+  SETTLED
+  VOID
+
+  @@map("trade_status")
+}
+
+enum TradeResult {
+  WON
+  LOST
+  VOID
+
+  @@map("trade_result")
+}
+
+enum BankEntryType {
+  INITIAL
+  TRADE_SETTLED
+  ADJUSTMENT
+
+  @@map("bank_entry_type")
+}
+
+enum AlertType {
+  OPPORTUNITY
+  COLLECTION_FAILURE
+  DATA_STALE
+  DAILY_SUMMARY
+  TEST
+
+  @@map("alert_type")
+}
+
+enum AlertStatus {
+  QUEUED
+  SENT
+  FAILED
+  SUPPRESSED_RATE_LIMIT
+
+  @@map("alert_status")
+}
+
+enum AiFeature {
+  MATCHING
+  EXPLAIN_BACKTEST
+  BUILD_STRATEGY
+  DAILY_SUMMARY
+
+  @@map("ai_feature")
+}
+
+// v2 (real betting), unused in v1
+enum OrderSide {
+  BACK
+  LAY
+
+  @@map("order_side")
+}
+
+enum OrderStatus {
+  PENDING
+  PLACED
+  PARTIALLY_MATCHED
+  MATCHED
+  CANCELLED
+  FAILED
+  EXPIRED
+
+  @@map("order_status")
+}
+
+enum OrderPersistence {
+  LAPSE
+  PERSIST
+  MARKET_ON_CLOSE
+
+  @@map("order_persistence")
+}
+
+enum OrderOrigin {
+  MANUAL
+  STRATEGY
+
+  @@map("order_origin")
+}
+
+// ====================================================================
+// 1. Identity and configuration
+// ====================================================================
+
+model User {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  entraObjectId String    @unique @map("entra_object_id")
+  tenantId      String    @map("tenant_id")
+  email         String
+  displayName   String?   @map("display_name")
+  isActive      Boolean   @default(true) @map("is_active")
+  lastSignInAt  DateTime? @map("last_sign_in_at") @db.Timestamptz(6)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  settings         Setting[]
+  auditLogs        AuditLog[]
+  strategies       Strategy[]
+  strategyVersions StrategyVersion[]
+  backtestRuns     BacktestRun[]
+  signals          Signal[]
+  simulatedTrades  SimulatedTrade[]
+  paperBankLedger  PaperBankLedger[]
+  alertEvents      AlertEvent[]
+  aiUsage          AiUsageLog[]
+  dailySummaries   DailySummary[]
+  jobs             Job[]
+  matchDecisions   MatchCandidate[]
+  dataCorrections  DataCorrection[]
+  tradingControls  TradingControls?
+  riskLimits       RiskLimits?
+  orders           Order[]
+
+  // SQL also has: unique index on lower(email)
+  @@map("users")
+}
+
+model Setting {
+  userId    String   @map("user_id") @db.Uuid
+  key       String
+  value     Json
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@id([userId, key])
+  @@map("settings")
+}
+
+model AuditLog {
+  id         BigInt   @id @default(autoincrement())
+  occurredAt DateTime @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  userId     String?  @map("user_id") @db.Uuid
+  dbRole     String   @default(dbgenerated("CURRENT_USER")) @map("db_role")
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  action     String
+  oldValues  Json?    @map("old_values")
+  newValues  Json?    @map("new_values")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([entityType, entityId, occurredAt(sort: Desc)])
+  @@index([userId, occurredAt(sort: Desc)])
+  @@map("audit_log")
+}
+
+// ====================================================================
+// 2. Reference data
+// ====================================================================
+
+model Bookmaker {
+  id               Int      @id @default(autoincrement())
+  code             String   @unique
+  name             String
+  oddscheckerCode  String?  @unique @map("oddschecker_code")
+  isActive         Boolean  @default(true) @map("is_active")
+  isReferenceSharp Boolean  @default(false) @map("is_reference_sharp")
+  sortOrder        Int      @default(0) @map("sort_order")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  prices BookmakerPrice[]
+
+  @@map("bookmakers")
+}
+
+model Competition {
+  id                   String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sport                Sport
+  kind                 CompetitionKind
+  name                 String
+  countryCode          String?         @map("country_code")
+  oddscheckerKey       String?         @map("oddschecker_key")
+  betfairCompetitionId String?         @map("betfair_competition_id")
+  isEnabled            Boolean         @default(false) @map("is_enabled")
+  createdAt            DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  events Event[]
+
+  @@unique([sport, name])
+  @@map("competitions")
+}
+
+model Participant {
+  id             String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind           ParticipantKind
+  canonicalName  String          @map("canonical_name")
+  normalisedName String          @map("normalised_name")
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  aliases         ParticipantAlias[]
+  homeEvents      Event[]            @relation("EventHome")
+  awayEvents      Event[]            @relation("EventAway")
+  selections      Selection[]
+  matchCandidates MatchCandidate[]
+
+  @@unique([kind, normalisedName])
+  @@map("participants")
+}
+
+model ParticipantAlias {
+  id               String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  participantId    String      @map("participant_id") @db.Uuid
+  source           AliasSource
+  alias            String
+  normalisedAlias  String      @map("normalised_alias")
+  origin           MatchOrigin
+  createdAt        DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  participant Participant @relation(fields: [participantId], references: [id])
+
+  @@unique([source, normalisedAlias, participantId])
+  @@index([source, normalisedAlias])
+  @@map("participant_aliases")
+}
+
+model Event {
+  id                  String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sport               Sport
+  competitionId       String      @map("competition_id") @db.Uuid
+  name                String
+  scheduledStart      DateTime    @map("scheduled_start") @db.Timestamptz(6)
+  status              EventStatus @default(SCHEDULED)
+  homeParticipantId   String?     @map("home_participant_id") @db.Uuid
+  awayParticipantId   String?     @map("away_participant_id") @db.Uuid
+  betfairEventId      String?     @unique @map("betfair_event_id")
+  oddscheckerEventKey String?     @unique @map("oddschecker_event_key")
+  collectionStoppedAt DateTime?   @map("collection_stopped_at") @db.Timestamptz(6)
+  createdAt           DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  competition     Competition      @relation(fields: [competitionId], references: [id])
+  homeParticipant Participant?     @relation("EventHome", fields: [homeParticipantId], references: [id])
+  awayParticipant Participant?     @relation("EventAway", fields: [awayParticipantId], references: [id])
+  markets         Market[]
+  matchCandidates MatchCandidate[]
+
+  @@index([scheduledStart])
+  @@index([competitionId, scheduledStart])
+  @@map("events")
+}
+
+model Market {
+  id                    String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  eventId               String       @map("event_id") @db.Uuid
+  marketType            MarketType   @map("market_type")
+  betfairMarketId       String?      @unique @map("betfair_market_id")
+  oddscheckerMarketKey  String?      @map("oddschecker_market_key")
+  status                MarketStatus @default(OPEN)
+  marketStart           DateTime     @map("market_start") @db.Timestamptz(6)
+  bspMarket             Boolean      @default(false) @map("bsp_market")
+  numberOfWinners       Int          @default(1) @map("number_of_winners") @db.SmallInt
+  isCollecting          Boolean      @default(true) @map("is_collecting")
+  closedAt              DateTime?    @map("closed_at") @db.Timestamptz(6)
+  settledAt             DateTime?    @map("settled_at") @db.Timestamptz(6)
+  createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  event            Event             @relation(fields: [eventId], references: [id])
+  selections       Selection[]
+  snapshots        MarketSnapshot[]
+  collectionErrors CollectionError[]
+  signals          Signal[]
+  simulatedTrades  SimulatedTrade[]
+  orders           Order[]
+
+  @@unique([eventId, marketType])
+  @@index([marketStart])
+  @@map("markets")
+}
+
+model Selection {
+  id                  String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  marketId            String          @map("market_id") @db.Uuid
+  participantId       String?         @map("participant_id") @db.Uuid
+  role                SelectionRole
+  displayName         String          @map("display_name")
+  betfairSelectionId  BigInt?         @map("betfair_selection_id")
+  oddscheckerKey      String?         @map("oddschecker_key")
+  sortPriority        Int?            @map("sort_priority")
+  clothNumber         Int?            @map("cloth_number") @db.SmallInt
+  stallDraw           Int?            @map("stall_draw") @db.SmallInt
+  jockeyName          String?         @map("jockey_name")
+  trainerName         String?         @map("trainer_name")
+  status              SelectionStatus @default(ACTIVE)
+  statusChangedAt     DateTime?       @map("status_changed_at") @db.Timestamptz(6)
+  createdAt           DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  market          Market                   @relation(fields: [marketId], references: [id])
+  participant     Participant?             @relation(fields: [participantId], references: [id])
+  statusHistory   SelectionStatusHistory[]
+  benchmark       SelectionBenchmark?
+  bookmakerPrices BookmakerPrice[]
+  exchangePrices  ExchangePrice[]
+  matchCandidates MatchCandidate[]
+  signals         Signal[]
+  simulatedTrades SimulatedTrade[]
+  orders          Order[]
+
+  @@unique([marketId, betfairSelectionId])
+  @@index([marketId])
+  @@index([participantId])
+  @@map("selections")
+}
+
+model SelectionStatusHistory {
+  id          BigInt          @id @default(autoincrement())
+  selectionId String          @map("selection_id") @db.Uuid
+  status      SelectionStatus
+  changedAt   DateTime        @map("changed_at") @db.Timestamptz(6)
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  selection Selection @relation(fields: [selectionId], references: [id])
+
+  @@index([selectionId, changedAt])
+  @@map("selection_status_history")
+}
+
+model SelectionBenchmark {
+  selectionId         String    @id @map("selection_id") @db.Uuid
+  bsp                 Decimal?  @db.Decimal(9, 2)
+  bspCapturedAt       DateTime? @map("bsp_captured_at") @db.Timestamptz(6)
+  finalPreStartBack   Decimal?  @map("final_pre_start_back") @db.Decimal(9, 2)
+  finalPreStartLay    Decimal?  @map("final_pre_start_lay") @db.Decimal(9, 2)
+  finalPreStartLtp    Decimal?  @map("final_pre_start_ltp") @db.Decimal(9, 2)
+  finalPreStartAt     DateTime? @map("final_pre_start_at") @db.Timestamptz(6)
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  selection Selection @relation(fields: [selectionId], references: [id])
+
+  @@map("selection_benchmarks")
+}
+
+model MatchCandidate {
+  id                  String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  entity              MatchEntity
+  source              DataSource
+  sourceName          String       @map("source_name")
+  sourceKey           String?      @map("source_key")
+  sourceContext       Json?        @map("source_context")
+  targetEventId       String?      @map("target_event_id") @db.Uuid
+  targetSelectionId   String?      @map("target_selection_id") @db.Uuid
+  targetParticipantId String?      @map("target_participant_id") @db.Uuid
+  origin              MatchOrigin
+  confidence          Decimal?     @db.Decimal(4, 3)
+  aiModel             String?      @map("ai_model")
+  status              MatchStatus  @default(PENDING)
+  decidedBy           String?      @map("decided_by") @db.Uuid
+  decidedAt           DateTime?    @map("decided_at") @db.Timestamptz(6)
+  createdAt           DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  targetEvent       Event?       @relation(fields: [targetEventId], references: [id])
+  targetSelection   Selection?   @relation(fields: [targetSelectionId], references: [id])
+  targetParticipant Participant? @relation(fields: [targetParticipantId], references: [id])
+  decidedByUser     User?        @relation(fields: [decidedBy], references: [id])
+
+  @@index([status, createdAt(sort: Desc)])
+  @@map("match_candidates")
+}
+
+model DataCorrection {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tableName String   @map("table_name")
+  rowKey    Json     @map("row_key")
+  fieldName String   @map("field_name")
+  oldValue  Json?    @map("old_value")
+  newValue  Json?    @map("new_value")
+  reason    String
+  createdBy String?  @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  createdByUser User? @relation(fields: [createdBy], references: [id])
+
+  @@map("data_corrections")
+}
+
+// ====================================================================
+// 3. Collection tracking
+// ====================================================================
+
+model CollectionRun {
+  id               BigInt     @id @default(autoincrement())
+  source           DataSource
+  trigger          RunTrigger @default(SCHEDULED)
+  status           RunStatus  @default(RUNNING)
+  startedAt        DateTime   @default(now()) @map("started_at") @db.Timestamptz(6)
+  finishedAt       DateTime?  @map("finished_at") @db.Timestamptz(6)
+  intervalMinutes  Int?       @map("interval_minutes")
+  marketsAttempted Int        @default(0) @map("markets_attempted")
+  marketsSucceeded Int        @default(0) @map("markets_succeeded")
+  errorSummary     String?    @map("error_summary")
+
+  errors    CollectionError[]
+  snapshots MarketSnapshot[]
+
+  @@index([source, startedAt(sort: Desc)])
+  @@map("collection_runs")
+}
+
+model CollectionError {
+  id         BigInt              @id @default(autoincrement())
+  runId      BigInt              @map("run_id")
+  marketId   String?             @map("market_id") @db.Uuid
+  errorType  CollectionErrorType @map("error_type")
+  message    String
+  occurredAt DateTime            @default(now()) @map("occurred_at") @db.Timestamptz(6)
+
+  run    CollectionRun @relation(fields: [runId], references: [id])
+  market Market?       @relation(fields: [marketId], references: [id])
+
+  @@index([runId])
+  @@index([occurredAt(sort: Desc)])
+  @@map("collection_errors")
+}
+
+// ====================================================================
+// 4. Price history. PARTITIONED BY MONTH on observed_at (created in SQL).
+//    Prices are immutable (database trigger). Use BigInt carefully in JSON.
+// ====================================================================
+
+model MarketSnapshot {
+  id             BigInt        @default(autoincrement())
+  marketId       String        @map("market_id") @db.Uuid
+  source         DataSource
+  observedAt     DateTime      @map("observed_at") @db.Timestamptz(6)
+  runId          BigInt?       @map("run_id")
+  secondsToStart Int?          @map("seconds_to_start")
+  marketStatus   MarketStatus? @map("market_status")
+  totalMatched   Decimal?      @map("total_matched") @db.Decimal(16, 2)
+
+  market                   Market           @relation(fields: [marketId], references: [id])
+  run                      CollectionRun?   @relation(fields: [runId], references: [id])
+  bookmakerPrices          BookmakerPrice[]
+  exchangePrices           ExchangePrice[]
+  signalsAsBookmakerSource Signal[]         @relation("SignalBookmakerSnapshot")
+  signalsAsExchangeSource  Signal[]         @relation("SignalExchangeSnapshot")
+
+  @@id([id, observedAt])
+  @@index([marketId, source, observedAt(sort: Desc)])
+  @@index([runId])
+  @@map("market_snapshots")
+}
+
+model BookmakerPrice {
+  observedAt  DateTime   @map("observed_at") @db.Timestamptz(6)
+  snapshotId  BigInt     @map("snapshot_id")
+  selectionId String     @map("selection_id") @db.Uuid
+  bookmakerId Int        @map("bookmaker_id")
+  price       Decimal?   @db.Decimal(9, 2)
+  state       PriceState @default(PRICED)
+
+  snapshot  MarketSnapshot @relation(fields: [snapshotId, observedAt], references: [id, observedAt])
+  selection Selection      @relation(fields: [selectionId], references: [id])
+  bookmaker Bookmaker      @relation(fields: [bookmakerId], references: [id])
+
+  @@id([observedAt, snapshotId, selectionId, bookmakerId])
+  @@index([selectionId, bookmakerId, observedAt(sort: Desc)])
+  @@index([snapshotId, observedAt])
+  @@map("bookmaker_prices")
+}
+
+model ExchangePrice {
+  observedAt       DateTime        @map("observed_at") @db.Timestamptz(6)
+  snapshotId       BigInt          @map("snapshot_id")
+  selectionId      String          @map("selection_id") @db.Uuid
+  selectionStatus  SelectionStatus @default(ACTIVE) @map("selection_status")
+  back1Price       Decimal?        @map("back1_price") @db.Decimal(9, 2)
+  back1Size        Decimal?        @map("back1_size") @db.Decimal(14, 2)
+  back2Price       Decimal?        @map("back2_price") @db.Decimal(9, 2)
+  back2Size        Decimal?        @map("back2_size") @db.Decimal(14, 2)
+  back3Price       Decimal?        @map("back3_price") @db.Decimal(9, 2)
+  back3Size        Decimal?        @map("back3_size") @db.Decimal(14, 2)
+  lay1Price        Decimal?        @map("lay1_price") @db.Decimal(9, 2)
+  lay1Size         Decimal?        @map("lay1_size") @db.Decimal(14, 2)
+  lay2Price        Decimal?        @map("lay2_price") @db.Decimal(9, 2)
+  lay2Size         Decimal?        @map("lay2_size") @db.Decimal(14, 2)
+  lay3Price        Decimal?        @map("lay3_price") @db.Decimal(9, 2)
+  lay3Size         Decimal?        @map("lay3_size") @db.Decimal(14, 2)
+  lastTradedPrice  Decimal?        @map("last_traded_price") @db.Decimal(9, 2)
+  selectionMatched Decimal?        @map("selection_matched") @db.Decimal(16, 2)
+
+  snapshot  MarketSnapshot @relation(fields: [snapshotId, observedAt], references: [id, observedAt])
+  selection Selection      @relation(fields: [selectionId], references: [id])
+
+  @@id([observedAt, snapshotId, selectionId])
+  @@index([selectionId, observedAt(sort: Desc)])
+  @@index([snapshotId, observedAt])
+  @@map("exchange_prices")
+}
+
+// ====================================================================
+// 5. Background jobs
+// ====================================================================
+
+model Job {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type        JobType
+  status      JobStatus @default(QUEUED)
+  priority    Int       @default(100) @db.SmallInt
+  payload     Json      @default("{}")
+  result      Json?
+  error       String?
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(3) @map("max_attempts")
+  runAfter    DateTime  @default(now()) @map("run_after") @db.Timestamptz(6)
+  lockedBy    String?   @map("locked_by")
+  lockedAt    DateTime? @map("locked_at") @db.Timestamptz(6)
+  heartbeatAt DateTime? @map("heartbeat_at") @db.Timestamptz(6)
+  requestedBy String?   @map("requested_by") @db.Uuid
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  startedAt   DateTime? @map("started_at") @db.Timestamptz(6)
+  finishedAt  DateTime? @map("finished_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  requestedByUser User?         @relation(fields: [requestedBy], references: [id])
+  backtestRuns    BacktestRun[]
+  aiUsage         AiUsageLog[]
+
+  @@index([requestedBy, createdAt(sort: Desc)])
+  @@map("jobs")
+}
+
+// ====================================================================
+// 6. Strategies, backtests, signals, simulated (paper) trades
+// ====================================================================
+
+model Strategy {
+  id                String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId            String         @map("user_id") @db.Uuid
+  name              String
+  description       String?
+  status            StrategyStatus @default(DRAFT)
+  alertsEnabled     Boolean        @default(false) @map("alerts_enabled")
+  paperEnabled      Boolean        @default(false) @map("paper_enabled")
+  paperStartingBank Decimal?       @map("paper_starting_bank") @db.Decimal(14, 2)
+  stakeMode         StakeMode      @default(FIXED) @map("stake_mode")
+  stakeValue        Decimal        @default(10) @map("stake_value") @db.Decimal(14, 2)
+  currentVersionId  String?        @unique @map("current_version_id") @db.Uuid
+  deletedAt         DateTime?      @map("deleted_at") @db.Timestamptz(6)
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user            User              @relation(fields: [userId], references: [id])
+  currentVersion  StrategyVersion?  @relation("StrategyCurrentVersion", fields: [currentVersionId], references: [id])
+  versions        StrategyVersion[] @relation("StrategyVersions")
+  paperBankLedger PaperBankLedger[]
+  alertEvents     AlertEvent[]
+
+  // SQL also has: unique (user_id, lower(name)) where deleted_at is null
+  @@map("strategies")
+}
+
+model StrategyVersion {
+  id             String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  strategyId     String        @map("strategy_id") @db.Uuid
+  userId         String        @map("user_id") @db.Uuid
+  versionNumber  Int           @map("version_number")
+  definition     Json
+  definitionHash String        @map("definition_hash")
+  origin         VersionOrigin @default(USER)
+  changeNote     String?       @map("change_note")
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  strategy        Strategy         @relation("StrategyVersions", fields: [strategyId], references: [id])
+  user            User             @relation(fields: [userId], references: [id])
+  currentFor      Strategy?        @relation("StrategyCurrentVersion")
+  backtestRuns    BacktestRun[]
+  signals         Signal[]
+  simulatedTrades SimulatedTrade[]
+  orders          Order[]
+
+  @@unique([strategyId, versionNumber])
+  @@map("strategy_versions")
+}
+
+model BacktestRun {
+  id                String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  runGroupId        String          @map("run_group_id") @db.Uuid
+  userId            String          @map("user_id") @db.Uuid
+  strategyVersionId String          @map("strategy_version_id") @db.Uuid
+  jobId             String?         @map("job_id") @db.Uuid
+  status            JobStatus       @default(QUEUED)
+  dateFrom          DateTime        @map("date_from") @db.Timestamptz(6)
+  dateTo            DateTime        @map("date_to") @db.Timestamptz(6)
+  fillModel         FillModel       @map("fill_model")
+  commissionRate    Decimal         @map("commission_rate") @db.Decimal(6, 4)
+  stakeMode         StakeMode       @map("stake_mode")
+  stakeValue        Decimal         @map("stake_value") @db.Decimal(14, 2)
+  startingBank      Decimal?        @map("starting_bank") @db.Decimal(14, 2)
+  unmatchedPolicy   UnmatchedPolicy @default(UNHEDGED_RESULT) @map("unmatched_policy")
+  settingsSnapshot  Json            @default("{}") @map("settings_snapshot")
+  signalsCount      Int?            @map("signals_count")
+  tradesCount       Int?            @map("trades_count")
+  hitsCount         Int?            @map("hits_count")
+  unhedgedCount     Int?            @map("unhedged_count")
+  hitRate           Decimal?        @map("hit_rate") @db.Decimal(7, 6)
+  totalStake        Decimal?        @map("total_stake") @db.Decimal(16, 2)
+  pnlGross          Decimal?        @map("pnl_gross") @db.Decimal(16, 2)
+  commissionTotal   Decimal?        @map("commission_total") @db.Decimal(16, 2)
+  pnlNet            Decimal?        @map("pnl_net") @db.Decimal(16, 2)
+  roi               Decimal?        @db.Decimal(10, 6)
+  hitRateCiLow      Decimal?        @map("hit_rate_ci_low") @db.Decimal(7, 6)
+  hitRateCiHigh     Decimal?        @map("hit_rate_ci_high") @db.Decimal(7, 6)
+  roiCiLow          Decimal?        @map("roi_ci_low") @db.Decimal(10, 6)
+  roiCiHigh         Decimal?        @map("roi_ci_high") @db.Decimal(10, 6)
+  sampleWarning     Boolean         @default(false) @map("sample_warning")
+  breakdown         Json?
+  aiExplanation     String?         @map("ai_explanation")
+  aiExplainedAt     DateTime?       @map("ai_explained_at") @db.Timestamptz(6)
+  aiModel           String?         @map("ai_model")
+  errorMessage      String?         @map("error_message")
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  startedAt         DateTime?       @map("started_at") @db.Timestamptz(6)
+  finishedAt        DateTime?       @map("finished_at") @db.Timestamptz(6)
+  updatedAt         DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user            User             @relation(fields: [userId], references: [id])
+  strategyVersion StrategyVersion  @relation(fields: [strategyVersionId], references: [id])
+  job             Job?             @relation(fields: [jobId], references: [id])
+  signals         Signal[]
+  simulatedTrades SimulatedTrade[]
+
+  @@unique([runGroupId, fillModel])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([strategyVersionId])
+  @@map("backtest_runs")
+}
+
+model Signal {
+  id                    BigInt       @id @default(autoincrement())
+  userId                String       @map("user_id") @db.Uuid
+  strategyVersionId     String       @map("strategy_version_id") @db.Uuid
+  source                SignalSource
+  backtestRunId         String?      @map("backtest_run_id") @db.Uuid
+  marketId              String       @map("market_id") @db.Uuid
+  selectionId           String       @map("selection_id") @db.Uuid
+  detectedAt            DateTime     @map("detected_at") @db.Timestamptz(6)
+  secondsToStart        Int?         @map("seconds_to_start")
+  bookmakerSnapshotId   BigInt?      @map("bookmaker_snapshot_id")
+  bookmakerSnapshotAt   DateTime?    @map("bookmaker_snapshot_at") @db.Timestamptz(6)
+  exchangeSnapshotId    BigInt?      @map("exchange_snapshot_id")
+  exchangeSnapshotAt    DateTime?    @map("exchange_snapshot_at") @db.Timestamptz(6)
+  triggerValues         Json         @map("trigger_values")
+  isEntry               Boolean      @default(false) @map("is_entry")
+  createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user              User            @relation(fields: [userId], references: [id])
+  strategyVersion   StrategyVersion @relation(fields: [strategyVersionId], references: [id])
+  backtestRun       BacktestRun?    @relation(fields: [backtestRunId], references: [id])
+  market            Market          @relation(fields: [marketId], references: [id])
+  selection         Selection       @relation(fields: [selectionId], references: [id])
+  bookmakerSnapshot MarketSnapshot? @relation("SignalBookmakerSnapshot", fields: [bookmakerSnapshotId, bookmakerSnapshotAt], references: [id, observedAt])
+  exchangeSnapshot  MarketSnapshot? @relation("SignalExchangeSnapshot", fields: [exchangeSnapshotId, exchangeSnapshotAt], references: [id, observedAt])
+  simulatedTrades   SimulatedTrade[]
+  alertEvents       AlertEvent[]
+  orders            Order[]
+
+  @@index([strategyVersionId, detectedAt(sort: Desc)])
+  @@index([backtestRunId])
+  @@index([selectionId, detectedAt])
+  @@map("signals")
+}
+
+model SimulatedTrade {
+  id                   String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId               String      @map("user_id") @db.Uuid
+  strategyVersionId    String      @map("strategy_version_id") @db.Uuid
+  mode                 TradeMode
+  backtestRunId        String?     @map("backtest_run_id") @db.Uuid
+  signalId             BigInt      @map("signal_id")
+  marketId             String      @map("market_id") @db.Uuid
+  selectionId          String      @map("selection_id") @db.Uuid
+  enteredAt            DateTime    @map("entered_at") @db.Timestamptz(6)
+  secondsToStartEntry  Int?        @map("seconds_to_start_entry")
+  entryBackPrice       Decimal     @map("entry_back_price") @db.Decimal(9, 2)
+  entryStake           Decimal     @map("entry_stake") @db.Decimal(14, 2)
+  layTargetPrice       Decimal     @map("lay_target_price") @db.Decimal(9, 2)
+  layStake             Decimal     @map("lay_stake") @db.Decimal(14, 2)
+  fillModel            FillModel   @map("fill_model")
+  status               TradeStatus @default(OPEN)
+  hedgeMatchedAt       DateTime?   @map("hedge_matched_at") @db.Timestamptz(6)
+  hedgePrice           Decimal?    @map("hedge_price") @db.Decimal(9, 2)
+  hit                  Boolean?
+  result               TradeResult?
+  pnlGross             Decimal?    @map("pnl_gross") @db.Decimal(14, 2)
+  commission           Decimal?    @db.Decimal(14, 2)
+  pnlNet               Decimal?    @map("pnl_net") @db.Decimal(14, 2)
+  settledAt            DateTime?   @map("settled_at") @db.Timestamptz(6)
+  createdAt            DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user            User              @relation(fields: [userId], references: [id])
+  strategyVersion StrategyVersion   @relation(fields: [strategyVersionId], references: [id])
+  backtestRun     BacktestRun?      @relation(fields: [backtestRunId], references: [id])
+  signal          Signal            @relation(fields: [signalId], references: [id])
+  market          Market            @relation(fields: [marketId], references: [id])
+  selection       Selection         @relation(fields: [selectionId], references: [id])
+  bankLedger      PaperBankLedger[]
+  orders          Order[]
+
+  @@index([userId, mode, enteredAt(sort: Desc)])
+  @@index([backtestRunId])
+  @@index([strategyVersionId])
+  @@map("simulated_trades")
+}
+
+model PaperBankLedger {
+  id               BigInt        @id @default(autoincrement())
+  userId           String        @map("user_id") @db.Uuid
+  strategyId       String        @map("strategy_id") @db.Uuid
+  occurredAt       DateTime      @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  entryType        BankEntryType @map("entry_type")
+  amount           Decimal       @db.Decimal(14, 2)
+  balanceAfter     Decimal       @map("balance_after") @db.Decimal(14, 2)
+  simulatedTradeId String?       @map("simulated_trade_id") @db.Uuid
+  note             String?
+
+  user           User            @relation(fields: [userId], references: [id])
+  strategy       Strategy        @relation(fields: [strategyId], references: [id])
+  simulatedTrade SimulatedTrade? @relation(fields: [simulatedTradeId], references: [id])
+
+  @@index([strategyId, occurredAt, id])
+  @@map("paper_bank_ledger")
+}
+
+// ====================================================================
+// 7. Alerts, AI and summaries
+// ====================================================================
+
+model AlertEvent {
+  id         String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String      @map("user_id") @db.Uuid
+  type       AlertType
+  strategyId String?     @map("strategy_id") @db.Uuid
+  signalId   BigInt?     @map("signal_id")
+  subject    String
+  summary    String?
+  recipient  String
+  status     AlertStatus @default(QUEUED)
+  error      String?
+  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  sentAt     DateTime?   @map("sent_at") @db.Timestamptz(6)
+
+  user     User      @relation(fields: [userId], references: [id])
+  strategy Strategy? @relation(fields: [strategyId], references: [id])
+  signal   Signal?   @relation(fields: [signalId], references: [id])
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status, createdAt])
+  @@map("alert_events")
+}
+
+model AiUsageLog {
+  id                BigInt    @id @default(autoincrement())
+  occurredAt        DateTime  @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  userId            String?   @map("user_id") @db.Uuid
+  feature           AiFeature
+  model             String
+  inputTokens       Int       @default(0) @map("input_tokens")
+  outputTokens      Int       @default(0) @map("output_tokens")
+  costEstimateUsd   Decimal   @default(0) @map("cost_estimate_usd") @db.Decimal(10, 6)
+  success           Boolean
+  error             String?
+  relatedEntityType String?   @map("related_entity_type")
+  relatedEntityId   String?   @map("related_entity_id")
+  jobId             String?   @map("job_id") @db.Uuid
+
+  user User? @relation(fields: [userId], references: [id])
+  job  Job?  @relation(fields: [jobId], references: [id])
+
+  @@index([occurredAt(sort: Desc)])
+  @@map("ai_usage_log")
+}
+
+model DailySummary {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  summaryDate DateTime @map("summary_date") @db.Date
+  content     String
+  model       String
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([userId, summaryDate])
+  @@map("daily_summaries")
+}
+
+// ====================================================================
+// 8. VERSION 2: real betting. Created now, NOT used in v1.
+//    Safe defaults: live betting off, kill switch on, no limits set.
+// ====================================================================
+
+model TradingControls {
+  userId             String   @id @map("user_id") @db.Uuid
+  liveBettingEnabled Boolean  @default(false) @map("live_betting_enabled")
+  killSwitchActive   Boolean  @default(true) @map("kill_switch_active")
+  changedAt          DateTime @default(now()) @map("changed_at") @db.Timestamptz(6)
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("trading_controls")
+}
+
+model RiskLimits {
+  userId                String   @id @map("user_id") @db.Uuid
+  maxStakePerBet        Decimal? @map("max_stake_per_bet") @db.Decimal(14, 2)
+  maxExposurePerMarket  Decimal? @map("max_exposure_per_market") @db.Decimal(14, 2)
+  maxDailyExposure      Decimal? @map("max_daily_exposure") @db.Decimal(14, 2)
+  maxDailyLoss          Decimal? @map("max_daily_loss") @db.Decimal(14, 2)
+  minLiquidity          Decimal? @map("min_liquidity") @db.Decimal(14, 2)
+  maxPriceAgeSeconds    Int?     @map("max_price_age_seconds")
+  blockOnStale          Boolean  @default(true) @map("block_on_stale")
+  updatedAt             DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("risk_limits")
+}
+
+model Order {
+  id                String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId            String           @map("user_id") @db.Uuid
+  origin            OrderOrigin
+  strategyVersionId String?          @map("strategy_version_id") @db.Uuid
+  signalId          BigInt?          @map("signal_id")
+  simulatedTradeId  String?          @map("simulated_trade_id") @db.Uuid
+  marketId          String           @map("market_id") @db.Uuid
+  selectionId       String           @map("selection_id") @db.Uuid
+  side              OrderSide
+  price             Decimal          @db.Decimal(9, 2)
+  size              Decimal          @db.Decimal(14, 2)
+  persistence       OrderPersistence @default(PERSIST)
+  status            OrderStatus      @default(PENDING)
+  betfairBetId      String?          @map("betfair_bet_id")
+  sizeMatched       Decimal          @default(0) @map("size_matched") @db.Decimal(14, 2)
+  sizeRemaining     Decimal?         @map("size_remaining") @db.Decimal(14, 2)
+  avgPriceMatched   Decimal?         @map("avg_price_matched") @db.Decimal(9, 2)
+  reason            Json?
+  idempotencyKey    String           @unique @map("idempotency_key")
+  placedAt          DateTime?        @map("placed_at") @db.Timestamptz(6)
+  createdAt         DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user            User             @relation(fields: [userId], references: [id])
+  strategyVersion StrategyVersion? @relation(fields: [strategyVersionId], references: [id])
+  signal          Signal?          @relation(fields: [signalId], references: [id])
+  simulatedTrade  SimulatedTrade?  @relation(fields: [simulatedTradeId], references: [id])
+  market          Market           @relation(fields: [marketId], references: [id])
+  selection       Selection        @relation(fields: [selectionId], references: [id])
+  fills           OrderFill[]
+  events          OrderEvent[]
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([marketId, selectionId])
+  @@map("orders")
+}
+
+model OrderFill {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId   String   @map("order_id") @db.Uuid
+  matchedAt DateTime @map("matched_at") @db.Timestamptz(6)
+  price     Decimal  @db.Decimal(9, 2)
+  size      Decimal  @db.Decimal(14, 2)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId, matchedAt])
+  @@map("order_fills")
+}
+
+model OrderEvent {
+  id         BigInt   @id @default(autoincrement())
+  orderId    String   @map("order_id") @db.Uuid
+  occurredAt DateTime @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  eventType  String   @map("event_type")
+  payload    Json?
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId, occurredAt])
+  @@map("order_events")
+}
