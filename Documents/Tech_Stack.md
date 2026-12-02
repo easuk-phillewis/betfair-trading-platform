@@ -338,7 +338,7 @@ The skeleton that was tested had `"type": "module"` and the `scripts` above were
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `ALERT_EMAIL_TO` | worker | Key Vault / app setting |
 | `SCRAPER_PROXY_URL` | worker | Key Vault |
 
-All environment variables are validated at start-up with a `zod` schema. The app refuses to start if one is missing.
+All environment variables are validated at start-up with a `zod` schema. The app refuses to start if one is missing. **Exception (decided by Phil, 2 December 2026):** the worker needs only the database and Betfair variables to start. The SMTP variables and the Claude API variables are validated with `zod` when email alerts or AI jobs first use them, and the worker logs a warning at start-up if they are not set. Collection must never be blocked by alert or AI settings.
 
 ### Prisma 7 notes
 - The database URL lives in `prisma.config.ts`, not in `schema.prisma`.

@@ -1,36 +1,15 @@
 import { randomUUID } from "node:crypto";
-import { existsSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
+import { localDbUrls, rolledBack } from "@/test/db";
 import { serialiseBigInt } from "../serialise";
-import { createPrismaClient, type Db } from "./prisma";
+import { createPrismaClient } from "./prisma";
 import { withUserOn, type Tx } from "./with-user";
 
 // Integration tests against the local database (Step 0.5). They need DATABASE_URL_WEB and
 // DATABASE_URL_WORKER from .env.local, and are skipped when those are not set (for example in CI).
-//
-// Price data, signals and ledgers cannot be updated or deleted (triggers), and no app role can
-// DELETE, so tests never commit: every write happens in a transaction that is rolled back.
+// Every write is rolled back (see src/test/db.ts).
 
-if (existsSync(".env.local")) process.loadEnvFile(".env.local");
-const webUrl = process.env.DATABASE_URL_WEB;
-const workerUrl = process.env.DATABASE_URL_WORKER;
-
-class Rollback extends Error {}
-
-/** Runs fn in a transaction, then rolls it back. Returns fn's result. */
-async function rolledBack<T>(db: Db, fn: (tx: Tx) => Promise<T>): Promise<T> {
-  let result: { value: T } | undefined;
-  try {
-    await db.$transaction(async (tx) => {
-      result = { value: await fn(tx) };
-      throw new Rollback();
-    });
-  } catch (error) {
-    if (!(error instanceof Rollback)) throw error;
-  }
-  if (!result) throw new Error("transaction produced no result");
-  return result.value;
-}
+const { web: webUrl, worker: workerUrl } = localDbUrls();
 
 const setUser = (tx: Tx, userId: string) =>
   tx.$queryRaw`SELECT set_config('app.user_id', ${userId}, true)`;

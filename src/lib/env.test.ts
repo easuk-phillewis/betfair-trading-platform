@@ -2,8 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import {
   EnvError,
   exitOnInvalidEnv,
+  loadClaudeEnv,
+  loadSmtpEnv,
   loadWebEnv,
   loadWorkerEnv,
+  unconfiguredFeatures,
   validateEnv,
   webEnvSchema,
   workerEnvSchema,
@@ -25,17 +28,23 @@ const validWeb = {
 
 const validWorker = {
   DATABASE_URL_WORKER: "postgres://app_worker:test-password@localhost:5432/betfair",
-  ANTHROPIC_API_KEY: "test-anthropic-key",
-  CLAUDE_MODEL_MATCHING: "claude-haiku-5-5",
-  CLAUDE_MODEL_ANALYSIS: "claude-opus-5-5",
   BETFAIR_APP_KEY: "test-app-key",
   BETFAIR_USERNAME: "test-user",
   BETFAIR_PASSWORD: "test-betfair-password",
+};
+
+const validSmtp = {
   SMTP_HOST: "smtp.example.com",
   SMTP_PORT: "587",
   SMTP_USER: "test-smtp-user",
   SMTP_PASSWORD: "test-smtp-password",
   ALERT_EMAIL_TO: "alerts@example.com",
+};
+
+const validClaude = {
+  ANTHROPIC_API_KEY: "test-anthropic-key",
+  CLAUDE_MODEL_MATCHING: "claude-haiku-5-5",
+  CLAUDE_MODEL_ANALYSIS: "claude-opus-5-5",
 };
 
 const without = (source: Record<string, string>, key: string) => {
@@ -100,9 +109,9 @@ describe("web environment", () => {
 });
 
 describe("worker environment", () => {
-  it("accepts a complete, valid set and converts SMTP_PORT to a number", () => {
+  it("starts with only the database and Betfair settings", () => {
     const env = loadWorkerEnv(validWorker);
-    expect(env.SMTP_PORT).toBe(587);
+    expect(env.BETFAIR_USERNAME).toBe("test-user");
     expect(env.BETFAIR_CERT_PEM).toBeUndefined();
     expect(env.SCRAPER_PROXY_URL).toBeUndefined();
   });
@@ -114,11 +123,6 @@ describe("worker environment", () => {
   it.each(Object.keys(validWorker))("fails when %s is missing", (key) => {
     const result = validateEnv(workerEnvSchema, without(validWorker, key));
     expect(result).toEqual({ ok: false, problems: [`${key}: missing`] });
-  });
-
-  it("rejects an out-of-range SMTP port", () => {
-    const result = validateEnv(workerEnvSchema, { ...validWorker, SMTP_PORT: "70000" });
-    expect(result.ok).toBe(false);
   });
 
   it("accepts the Betfair certificate pair when both are set", () => {
@@ -141,6 +145,35 @@ describe("worker environment", () => {
     expect(validateEnv(workerEnvSchema, { ...validWorker, SCRAPER_PROXY_URL: "nope" }).ok).toBe(
       false,
     );
+  });
+});
+
+describe("optional worker features (validated when used)", () => {
+  it("loads SMTP settings and converts SMTP_PORT to a number", () => {
+    expect(loadSmtpEnv(validSmtp).SMTP_PORT).toBe(587);
+  });
+
+  it.each(Object.keys(validSmtp))("SMTP fails when %s is missing", (key) => {
+    expect(() => loadSmtpEnv(without(validSmtp, key))).toThrow(`${key}: missing`);
+  });
+
+  it("rejects an out-of-range SMTP port", () => {
+    expect(() => loadSmtpEnv({ ...validSmtp, SMTP_PORT: "70000" })).toThrow(EnvError);
+  });
+
+  it("loads Claude settings, and names what is missing", () => {
+    expect(loadClaudeEnv(validClaude).CLAUDE_MODEL_MATCHING).toBe("claude-haiku-5-5");
+    expect(() => loadClaudeEnv(without(validClaude, "ANTHROPIC_API_KEY"))).toThrow(
+      /Invalid Claude API environment configuration:\n {2}- ANTHROPIC_API_KEY: missing/,
+    );
+  });
+
+  it("lists the features that are not configured yet", () => {
+    expect(unconfiguredFeatures(validWorker)).toEqual([
+      "email alerts (SMTP_*, ALERT_EMAIL_TO)",
+      "Claude API (ANTHROPIC_API_KEY, CLAUDE_MODEL_*)",
+    ]);
+    expect(unconfiguredFeatures({ ...validWorker, ...validSmtp, ...validClaude })).toEqual([]);
   });
 });
 

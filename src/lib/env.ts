@@ -37,22 +37,32 @@ export const webEnvSchema = z.object({
   ...claudeVars,
 });
 
+/**
+ * Email alerts (Step 4.5). Not required for the worker to start, so collection is never blocked
+ * by alert settings (decided by Phil, 2 December 2026). Validated with loadSmtpEnv() when used.
+ */
+export const smtpEnvSchema = z.object({
+  SMTP_HOST: required(text),
+  SMTP_PORT: required(port),
+  SMTP_USER: required(text),
+  SMTP_PASSWORD: required(text),
+  ALERT_EMAIL_TO: required(z.email()),
+});
+
+/** Claude API for the worker's AI jobs (Phase 5). Validated with loadClaudeEnv() when used. */
+export const claudeEnvSchema = z.object(claudeVars);
+
+/** What the worker needs to start: the database and Betfair. */
 export const workerEnvSchema = z
   .object({
     /** Connection string for the app_worker role (never the owner role in DATABASE_URL). */
     DATABASE_URL_WORKER: required(postgresUrl),
-    ...claudeVars,
     BETFAIR_APP_KEY: required(text),
     BETFAIR_USERNAME: required(text),
     BETFAIR_PASSWORD: required(text),
     /** Certificate login only. Set both or neither. */
     BETFAIR_CERT_PEM: optional(text),
     BETFAIR_KEY_PEM: optional(text),
-    SMTP_HOST: required(text),
-    SMTP_PORT: required(port),
-    SMTP_USER: required(text),
-    SMTP_PASSWORD: required(text),
-    ALERT_EMAIL_TO: required(z.email()),
     /** Optional proxy for Oddschecker scraping (DC-06). */
     SCRAPER_PROXY_URL: optional(z.url()),
   })
@@ -68,6 +78,8 @@ export const workerEnvSchema = z
 
 export type WebEnv = z.output<typeof webEnvSchema>;
 export type WorkerEnv = z.output<typeof workerEnvSchema>;
+export type SmtpEnv = z.output<typeof smtpEnvSchema>;
+export type ClaudeEnv = z.output<typeof claudeEnvSchema>;
 
 export type EnvResult<T> = { ok: true; env: T } | { ok: false; problems: string[] };
 
@@ -108,6 +120,23 @@ export const loadWebEnv = (source: EnvSource = process.env): WebEnv =>
 
 export const loadWorkerEnv = (source: EnvSource = process.env): WorkerEnv =>
   loadEnv(workerEnvSchema, "worker", source);
+
+/** Call when email alerts are about to be used. Throws EnvError naming what is missing. */
+export const loadSmtpEnv = (source: EnvSource = process.env): SmtpEnv =>
+  loadEnv(smtpEnvSchema, "SMTP (email alerts)", source);
+
+/** Call when a Claude API job is about to run. Throws EnvError naming what is missing. */
+export const loadClaudeEnv = (source: EnvSource = process.env): ClaudeEnv =>
+  loadEnv(claudeEnvSchema, "Claude API", source);
+
+/** Optional feature groups that are not configured yet, for a start-up warning. */
+export function unconfiguredFeatures(source: EnvSource = process.env): string[] {
+  const missing: string[] = [];
+  if (!validateEnv(smtpEnvSchema, source).ok) missing.push("email alerts (SMTP_*, ALERT_EMAIL_TO)");
+  if (!validateEnv(claudeEnvSchema, source).ok)
+    missing.push("Claude API (ANTHROPIC_API_KEY, CLAUDE_MODEL_*)");
+  return missing;
+}
 
 type ExitDeps = { exit: (code: number) => never; writeError: (message: string) => void };
 
