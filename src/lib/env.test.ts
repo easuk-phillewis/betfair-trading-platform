@@ -11,7 +11,7 @@ import {
 
 // Obviously fake test values. None of these are real credentials.
 const validWeb = {
-  DATABASE_URL: "postgresql://app_web:test-password@localhost:5432/betfair",
+  DATABASE_URL_WEB: "postgresql://app_web:test-password@localhost:5432/betfair",
   NEXTAUTH_URL: "http://localhost:3000",
   NEXTAUTH_SECRET: "test-secret-that-is-at-least-32-characters-long",
   AZURE_AD_CLIENT_ID: "11111111-2222-3333-4444-555555555555",
@@ -24,7 +24,7 @@ const validWeb = {
 };
 
 const validWorker = {
-  DATABASE_URL: "postgres://app_worker:test-password@localhost:5432/betfair",
+  DATABASE_URL_WORKER: "postgres://app_worker:test-password@localhost:5432/betfair",
   ANTHROPIC_API_KEY: "test-anthropic-key",
   CLAUDE_MODEL_MATCHING: "claude-haiku-5-5",
   CLAUDE_MODEL_ANALYSIS: "claude-opus-5-5",
@@ -48,7 +48,7 @@ describe("web environment", () => {
   it("accepts a complete, valid set", () => {
     const env = loadWebEnv(validWeb);
     expect(env.ALLOWED_EMAIL).toBe("user@example.com");
-    expect(env.DATABASE_URL).toBe(validWeb.DATABASE_URL);
+    expect(env.DATABASE_URL_WEB).toBe(validWeb.DATABASE_URL_WEB);
   });
 
   it("does not require worker-only variables", () => {
@@ -68,7 +68,7 @@ describe("web environment", () => {
   it("rejects malformed values", () => {
     const result = validateEnv(webEnvSchema, {
       ...validWeb,
-      DATABASE_URL: "mysql://localhost/db",
+      DATABASE_URL_WEB: "mysql://localhost/db",
       ALLOWED_EMAIL: "not-an-email",
       AZURE_AD_TENANT_ID: "not-a-guid",
       NEXTAUTH_SECRET: "too-short",
@@ -78,7 +78,7 @@ describe("web environment", () => {
     expect(result.problems.map((p) => p.split(":")[0])).toEqual([
       "ALLOWED_EMAIL",
       "AZURE_AD_TENANT_ID",
-      "DATABASE_URL",
+      "DATABASE_URL_WEB",
       "NEXTAUTH_SECRET",
     ]);
     expect(result.problems.every((p) => p.includes("invalid"))).toBe(true);
@@ -93,7 +93,7 @@ describe("web environment", () => {
   });
 
   it("never includes secret values in the error", () => {
-    const source = { ...validWeb, DATABASE_URL: "mysql://app_web:hunter2-secret@db/x" };
+    const source = { ...validWeb, DATABASE_URL_WEB: "mysql://app_web:hunter2-secret@db/x" };
     const result = validateEnv(webEnvSchema, source);
     expect(JSON.stringify(result)).not.toContain("hunter2-secret");
   });
@@ -162,7 +162,7 @@ describe("exitOnInvalidEnv", () => {
     const d = deps();
     expect(() => exitOnInvalidEnv(() => loadWebEnv({}), d)).toThrow("exit 1");
     expect(d.exit).toHaveBeenCalledWith(1);
-    expect(d.writeError).toHaveBeenCalledWith(expect.stringContaining("DATABASE_URL: missing"));
+    expect(d.writeError).toHaveBeenCalledWith(expect.stringContaining("DATABASE_URL_WEB: missing"));
   });
 
   it("rethrows errors that are not about the environment", () => {

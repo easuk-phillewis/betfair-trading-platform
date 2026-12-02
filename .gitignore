@@ -25,3 +25,6 @@ playwright/.cache/
 *.log
 .DS_Store
 Thumbs.db
+
+# local one-off scripts holding generated passwords (never committed)
+.local/

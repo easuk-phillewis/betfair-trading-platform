@@ -26,8 +26,8 @@ const claudeVars = {
 };
 
 export const webEnvSchema = z.object({
-  /** Connection string for the app_web role. */
-  DATABASE_URL: required(postgresUrl),
+  /** Connection string for the app_web role (never the owner role in DATABASE_URL). */
+  DATABASE_URL_WEB: required(postgresUrl),
   NEXTAUTH_URL: required(httpUrl),
   NEXTAUTH_SECRET: required(z.string().min(32, "must be at least 32 characters")),
   AZURE_AD_CLIENT_ID: required(z.guid()),
@@ -39,8 +39,8 @@ export const webEnvSchema = z.object({
 
 export const workerEnvSchema = z
   .object({
-    /** Connection string for the app_worker role. */
-    DATABASE_URL: required(postgresUrl),
+    /** Connection string for the app_worker role (never the owner role in DATABASE_URL). */
+    DATABASE_URL_WORKER: required(postgresUrl),
     ...claudeVars,
     BETFAIR_APP_KEY: required(text),
     BETFAIR_USERNAME: required(text),

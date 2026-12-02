@@ -324,7 +324,10 @@ The skeleton that was tested had `"type": "module"` and the `scripts` above were
 
 | Variable | Used by | Source in Azure |
 |---|---|---|
-| `DATABASE_URL` | web, worker | Key Vault |
+| `DATABASE_URL` | Prisma CLI only (owner role: `prisma generate`, `migrate deploy`). Never the running apps | Key Vault (deploy pipeline) |
+| `DATABASE_URL_WEB` | web (`app_web` role) | Key Vault |
+| `DATABASE_URL_WORKER` | worker (`app_worker` role) | Key Vault |
+| `DATABASE_URL_READONLY` | reporting and debugging (`app_readonly` role) | Key Vault |
 | `NEXTAUTH_URL`, `NEXTAUTH_SECRET` | web | Key Vault / app setting |
 | `AZURE_AD_CLIENT_ID`, `AZURE_AD_CLIENT_SECRET`, `AZURE_AD_TENANT_ID` | web | Key Vault |
 | `ALLOWED_EMAIL` | web | App setting |
