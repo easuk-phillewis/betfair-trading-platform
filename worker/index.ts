@@ -4,6 +4,7 @@ import { exitOnInvalidEnv, loadWorkerEnv, unconfiguredFeatures } from "../src/li
 import { createLogger } from "../src/lib/logger";
 import { betfairCredentialsFromEnv, createBetfairClient } from "./betfair/client";
 import { createRecorder, runBetfairSmoke, writeFixture } from "./betfair/smoke";
+import { createBetfairCollector } from "./collector/collect";
 import { createDailyTask } from "./daily-task";
 import { discoverBetfair, type DiscoveryDeps } from "./discovery/discover";
 import { getWorkerDb } from "./db";
@@ -50,6 +51,11 @@ function main(): void {
     log.info(summary, "betfair discovery done");
   });
 
+  const collector = createBetfairCollector({
+    ...discoveryDeps(db, betfair),
+    log: createLogger("collector"),
+  });
+
   let stopping = false;
   const loop = createTickLoop({
     intervalMs: TICK_INTERVAL_MS,
@@ -59,6 +65,7 @@ function main(): void {
       handlers,
       partitions,
       discovery,
+      collector,
       log,
       shouldStop: () => stopping,
     }),
