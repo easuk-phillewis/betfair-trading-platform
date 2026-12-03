@@ -14,6 +14,8 @@ export type TickDeps = {
   queue: JobQueue;
   handlers: JobHandlers;
   partitions: DailyTask;
+  /** Betfair fixture discovery (Step 1.3): start-up, then daily. Absent in some tests. */
+  discovery?: DailyTask;
   log: Logger;
   shouldStop: () => boolean;
   now?: () => Date;
@@ -49,6 +51,13 @@ export function createTick(deps: TickDeps): (tickNumber: number) => Promise<void
     await step("create_monthly_partitions", async () => {
       if (await deps.partitions.runIfDue(now())) log.info({}, "daily partition maintenance done");
     });
+
+    const { discovery } = deps;
+    if (discovery) {
+      await step("betfair_discovery", async () => {
+        await discovery.runIfDue(now());
+      });
+    }
 
     await step("jobs", async () => {
       const summary = await runJobs({

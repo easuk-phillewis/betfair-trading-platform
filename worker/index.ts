@@ -5,6 +5,7 @@ import { createLogger } from "../src/lib/logger";
 import { betfairCredentialsFromEnv, createBetfairClient } from "./betfair/client";
 import { createRecorder, runBetfairSmoke, writeFixture } from "./betfair/smoke";
 import { createDailyTask } from "./daily-task";
+import { discoverBetfair, type DiscoveryDeps } from "./discovery/discover";
 import { getWorkerDb } from "./db";
 import { createPgJobQueue } from "./jobs/queue";
 import type { JobHandlers } from "./jobs/runner";
@@ -27,7 +28,7 @@ const workerId = `${hostname()}:${process.pid}`;
 const handlers: JobHandlers = {};
 
 function main(): void {
-  exitOnInvalidEnv(() => loadWorkerEnv());
+  const env = exitOnInvalidEnv(() => loadWorkerEnv());
   const notConfigured = unconfiguredFeatures();
   if (notConfigured.length > 0) {
     log.warn({ notConfigured }, "optional features not configured; they will fail when used");
@@ -40,6 +41,15 @@ function main(): void {
     log.info({ created }, "create_monthly_partitions(3)");
   });
 
+  const betfair = createBetfairClient({
+    credentials: betfairCredentialsFromEnv(env),
+    log: createLogger("betfair"),
+  });
+  const discovery = createDailyTask(async () => {
+    const summary = await discoverBetfair(discoveryDeps(db, betfair));
+    log.info(summary, "betfair discovery done");
+  });
+
   let stopping = false;
   const loop = createTickLoop({
     intervalMs: TICK_INTERVAL_MS,
@@ -48,6 +58,7 @@ function main(): void {
       queue,
       handlers,
       partitions,
+      discovery,
       log,
       shouldStop: () => stopping,
     }),
@@ -67,6 +78,7 @@ function main(): void {
     log.info({ signal }, "shutting down after the current tick");
     void loop
       .stop()
+      .then(() => betfair.logout())
       .then(() => db.$disconnect())
       .then(() => {
         log.info({ ticks: loop.ticks }, "worker stopped");
@@ -89,6 +101,36 @@ function main(): void {
     "worker started",
   );
   loop.start();
+}
+
+function discoveryDeps(
+  db: ReturnType<typeof getWorkerDb>,
+  client: DiscoveryDeps["client"],
+): DiscoveryDeps {
+  return {
+    client,
+    db,
+    inTransaction: (fn) => db.$transaction((tx) => fn(tx)),
+    log: createLogger("discovery"),
+    now: () => new Date(),
+  };
+}
+
+/** `npm run worker -- betfair:discover`: one discovery run, then print the summary. */
+async function betfairDiscover(): Promise<void> {
+  const env = exitOnInvalidEnv(() => loadWorkerEnv());
+  const db = getWorkerDb();
+  const client = createBetfairClient({
+    credentials: betfairCredentialsFromEnv(env),
+    log: createLogger("betfair"),
+  });
+  try {
+    const summary = await discoverBetfair(discoveryDeps(db, client));
+    console.log(JSON.stringify(summary, null, 2));
+  } finally {
+    await client.logout();
+    await db.$disconnect();
+  }
 }
 
 /** `npm run worker -- betfair:smoke [--record]`: one-off live check, no database needed. */
@@ -132,7 +174,15 @@ if (command === undefined) {
     );
     process.exitCode = 1;
   });
+} else if (command === "betfair:discover") {
+  betfairDiscover().catch((error: unknown) => {
+    log.error(
+      { error: error instanceof Error ? error.message : String(error) },
+      "betfair discovery failed",
+    );
+    process.exitCode = 1;
+  });
 } else {
-  log.error({ command }, "unknown worker command (known: betfair:smoke)");
+  log.error({ command }, "unknown worker command (known: betfair:smoke, betfair:discover)");
   process.exitCode = 2;
 }
