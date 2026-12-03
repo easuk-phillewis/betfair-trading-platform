@@ -1,0 +1,212 @@
+[
+  {
+    "event": {
+      "id": "36393099",
+      "name": "Coventry v Aston Villa",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-13T16:30:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36393098",
+      "name": "Man City v Chelsea",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-12T17:30:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36393097",
+      "name": "Arsenal v Bournemouth",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-13T14:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36348361",
+      "name": "Tottenham v Fulham",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-03T20:00:00.000Z"
+    },
+    "marketCount": 61
+  },
+  {
+    "event": {
+      "id": "36393096",
+      "name": "Fulham v Brentford",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-12T15:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36393102",
+      "name": "Crystal Palace v Man Utd",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-13T19:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36393101",
+      "name": "Hull v Tottenham",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-14T20:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36381379",
+      "name": "Newcastle v Sunderland",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-06T14:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36393091",
+      "name": "Brighton v Everton",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-13T14:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36381287",
+      "name": "Man Utd v Coventry",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T15:00:00.000Z"
+    },
+    "marketCount": 15
+  },
+  {
+    "event": {
+      "id": "36393095",
+      "name": "Liverpool v Leeds",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-12T15:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36393094",
+      "name": "Ipswich v Newcastle",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-12T15:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36393092",
+      "name": "Sunderland v Nottm Forest",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-13T14:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36381371",
+      "name": "Aston Villa v Crystal Palace",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T15:00:00.000Z"
+    },
+    "marketCount": 15
+  },
+  {
+    "event": {
+      "id": "36381343",
+      "name": "Chelsea v Liverpool",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T12:30:00.000Z"
+    },
+    "marketCount": 15
+  },
+  {
+    "event": {
+      "id": "36381375",
+      "name": "Brentford v Man City",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T20:00:00.000Z"
+    },
+    "marketCount": 15
+  },
+  {
+    "event": {
+      "id": "36381695",
+      "name": "Everton v Fulham",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-06T14:00:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36381692",
+      "name": "Nottm Forest v Brighton",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T17:30:00.000Z"
+    },
+    "marketCount": 15
+  },
+  {
+    "event": {
+      "id": "36381340",
+      "name": "Tottenham v Arsenal",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-06T16:30:00.000Z"
+    },
+    "marketCount": 7
+  },
+  {
+    "event": {
+      "id": "36381682",
+      "name": "Bournemouth v Hull",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T15:00:00.000Z"
+    },
+    "marketCount": 15
+  },
+  {
+    "event": {
+      "id": "36381686",
+      "name": "Leeds v Ipswich",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T15:00:00.000Z"
+    },
+    "marketCount": 15
+  }
+]

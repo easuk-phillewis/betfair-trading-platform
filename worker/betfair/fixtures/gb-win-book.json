@@ -1,0 +1,449 @@
+[
+  {
+    "marketId": "1.266326038",
+    "isMarketDataDelayed": false,
+    "status": "OPEN",
+    "betDelayModels": [],
+    "betDelay": 0,
+    "bspReconciled": false,
+    "complete": true,
+    "inplay": false,
+    "numberOfWinners": 1,
+    "numberOfRunners": 3,
+    "numberOfActiveRunners": 3,
+    "lastMatchTime": "2026-12-03T10:58:16.628Z",
+    "totalMatched": 7633.43,
+    "totalAvailable": 165063.54,
+    "crossMatching": true,
+    "runnersVoidable": false,
+    "version": 7803511171,
+    "runners": [
+      {
+        "selectionId": 100610193,
+        "handicap": 0,
+        "status": "ACTIVE",
+        "adjustmentFactor": 72.799,
+        "lastPriceTraded": 1.16,
+        "totalMatched": 6800.69,
+        "sp": {
+          "nearPrice": 1.17,
+          "farPrice": 1.2,
+          "backStakeTaken": [],
+          "layLiabilityTaken": []
+        },
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 1.16,
+              "size": 194.97
+            },
+            {
+              "price": 1.15,
+              "size": 553.6
+            },
+            {
+              "price": 1.14,
+              "size": 108.73
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 1.17,
+              "size": 345.43
+            },
+            {
+              "price": 1.18,
+              "size": 266.63
+            },
+            {
+              "price": 1.19,
+              "size": 61.7
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 83204642,
+        "handicap": 0,
+        "status": "ACTIVE",
+        "adjustmentFactor": 24.546,
+        "lastPriceTraded": 8.2,
+        "totalMatched": 667.5,
+        "sp": {
+          "nearPrice": 7.906037551858608,
+          "farPrice": 1.231301892,
+          "backStakeTaken": [],
+          "layLiabilityTaken": []
+        },
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 8,
+              "size": 30.85
+            },
+            {
+              "price": 7.8,
+              "size": 26.64
+            },
+            {
+              "price": 7.6,
+              "size": 28.13
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 8.6,
+              "size": 1.91
+            },
+            {
+              "price": 8.8,
+              "size": 3.53
+            },
+            {
+              "price": 9,
+              "size": 51.03
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 99072881,
+        "handicap": 0,
+        "status": "ACTIVE",
+        "adjustmentFactor": 2.655,
+        "lastPriceTraded": 48,
+        "totalMatched": 165.24,
+        "sp": {
+          "nearPrice": 44.4057856473123,
+          "farPrice": 5.930025779736859,
+          "backStakeTaken": [],
+          "layLiabilityTaken": []
+        },
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 48,
+              "size": 3
+            },
+            {
+              "price": 46,
+              "size": 3.12
+            },
+            {
+              "price": 44,
+              "size": 11.42
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 50,
+              "size": 7.53
+            },
+            {
+              "price": 55,
+              "size": 10
+            },
+            {
+              "price": 60,
+              "size": 20.73
+            }
+          ],
+          "tradedVolume": []
+        }
+      }
+    ]
+  },
+  {
+    "marketId": "1.266326292",
+    "isMarketDataDelayed": false,
+    "status": "OPEN",
+    "betDelayModels": [],
+    "betDelay": 0,
+    "bspReconciled": false,
+    "complete": true,
+    "inplay": false,
+    "numberOfWinners": 1,
+    "numberOfRunners": 6,
+    "numberOfActiveRunners": 6,
+    "lastMatchTime": "2026-12-03T10:58:18.028Z",
+    "totalMatched": 20877.49,
+    "totalAvailable": 349103.62,
+    "crossMatching": true,
+    "runnersVoidable": false,
+    "version": 7803521461,
+    "runners": [
+      {
+        "selectionId": 91656939,
+        "handicap": 0,
+        "status": "ACTIVE",
+        "adjustmentFactor": 13.848,
+        "lastPriceTraded": 2.58,
+        "totalMatched": 10380.5,
+        "sp": {
+          "nearPrice": 3.014132884656137,
+          "farPrice": 4.667091342151194,
+          "backStakeTaken": [],
+          "layLiabilityTaken": []
+        },
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 2.58,
+              "size": 28.1
+            },
+            {
+              "price": 2.56,
+              "size": 22.03
+            },
+            {
+              "price": 2.54,
+              "size": 29.87
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 2.62,
+              "size": 26.23
+            },
+            {
+              "price": 2.64,
+              "size": 2
+            },
+            {
+              "price": 2.66,
+              "size": 2.4
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 51623580,
+        "handicap": 0,
+        "status": "ACTIVE",
+        "adjustmentFactor": 38.128,
+        "lastPriceTraded": 4.2,
+        "totalMatched": 3748.84,
+        "sp": {
+          "nearPrice": 4.2,
+          "farPrice": 4.262793087699645,
+          "backStakeTaken": [],
+          "layLiabilityTaken": []
+        },
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 4.1,
+              "size": 49.32
+            },
+            {
+              "price": 4,
+              "size": 84.07
+            },
+            {
+              "price": 3.95,
+              "size": 64.33
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 4.2,
+              "size": 27.41
+            },
+            {
+              "price": 4.3,
+              "size": 11.81
+            },
+            {
+              "price": 4.4,
+              "size": 49.76
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 919109,
+        "handicap": 0,
+        "status": "ACTIVE",
+        "adjustmentFactor": 13.848,
+        "lastPriceTraded": 5.1,
+        "totalMatched": 3419.17,
+        "sp": {
+          "nearPrice": 4.947254731,
+          "farPrice": 2.8910495064493658,
+          "backStakeTaken": [],
+          "layLiabilityTaken": []
+        },
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 5,
+              "size": 30.2
+            },
+            {
+              "price": 4.9,
+              "size": 34.13
+            },
+            {
+              "price": 4.8,
+              "size": 15.58
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 5.1,
+              "size": 46
+            },
+            {
+              "price": 5.2,
+              "size": 23.37
+            },
+            {
+              "price": 5.3,
+              "size": 11.54
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 39597120,
+        "handicap": 0,
+        "status": "ACTIVE",
+        "adjustmentFactor": 22.465,
+        "lastPriceTraded": 10.5,
+        "totalMatched": 2185,
+        "sp": {
+          "nearPrice": 9.99108057248566,
+          "farPrice": 6.163214377522172,
+          "backStakeTaken": [],
+          "layLiabilityTaken": []
+        },
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 10,
+              "size": 34.88
+            },
+            {
+              "price": 9.8,
+              "size": 11.24
+            },
+            {
+              "price": 9.6,
+              "size": 17.51
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 10.5,
+              "size": 62.92
+            },
+            {
+              "price": 11,
+              "size": 32.84
+            },
+            {
+              "price": 11.5,
+              "size": 16.59
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 69474798,
+        "handicap": 0,
+        "status": "ACTIVE",
+        "adjustmentFactor": 8.276,
+        "lastPriceTraded": 15,
+        "totalMatched": 869.21,
+        "sp": {
+          "nearPrice": 14.5,
+          "farPrice": 8.36127750414596,
+          "backStakeTaken": [],
+          "layLiabilityTaken": []
+        },
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 15,
+              "size": 11.47
+            },
+            {
+              "price": 14.5,
+              "size": 30.2
+            },
+            {
+              "price": 14,
+              "size": 11.37
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 15.5,
+              "size": 12.95
+            },
+            {
+              "price": 16,
+              "size": 10.17
+            },
+            {
+              "price": 16.5,
+              "size": 18.24
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 88990578,
+        "handicap": 0,
+        "status": "ACTIVE",
+        "adjustmentFactor": 3.435,
+        "lastPriceTraded": 85,
+        "totalMatched": 274.74,
+        "sp": {
+          "nearPrice": 66.85030429233795,
+          "farPrice": 10.962540997735388,
+          "backStakeTaken": [],
+          "layLiabilityTaken": []
+        },
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 85,
+              "size": 2.79
+            },
+            {
+              "price": 80,
+              "size": 4.85
+            },
+            {
+              "price": 75,
+              "size": 3.73
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 90,
+              "size": 3.3
+            },
+            {
+              "price": 95,
+              "size": 2.72
+            },
+            {
+              "price": 110,
+              "size": 1.5
+            }
+          ],
+          "tradedVolume": []
+        }
+      }
+    ]
+  }
+]

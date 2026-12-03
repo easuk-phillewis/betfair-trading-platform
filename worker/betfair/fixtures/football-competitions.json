@@ -1,0 +1,106 @@
+[
+  {
+    "competition": {
+      "id": "11086347",
+      "name": "English National League"
+    },
+    "marketCount": 46,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "35",
+      "name": "English Sky Bet League 1"
+    },
+    "marketCount": 5,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "37",
+      "name": "English Sky Bet League 2"
+    },
+    "marketCount": 7,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "105",
+      "name": "Scottish Premiership"
+    },
+    "marketCount": 31,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "41",
+      "name": "English National League North"
+    },
+    "marketCount": 24,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "107",
+      "name": "Scottish Championship"
+    },
+    "marketCount": 41,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "43",
+      "name": "English National League South"
+    },
+    "marketCount": 20,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "109",
+      "name": "Scottish League One"
+    },
+    "marketCount": 10,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "7129730",
+      "name": "English Sky Bet Championship"
+    },
+    "marketCount": 94,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "111",
+      "name": "Scottish League Two"
+    },
+    "marketCount": 41,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "2134",
+      "name": "English Football League Cup"
+    },
+    "marketCount": 52,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "marketCount": 271,
+    "competitionRegion": "GBR"
+  },
+  {
+    "competition": {
+      "id": "30558",
+      "name": "English FA Cup"
+    },
+    "marketCount": 158,
+    "competitionRegion": "GBR"
+  }
+]

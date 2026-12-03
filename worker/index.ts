@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { hostname } from "node:os";
 import { exitOnInvalidEnv, loadWorkerEnv, unconfiguredFeatures } from "../src/lib/env";
 import { createLogger } from "../src/lib/logger";
+import { betfairCredentialsFromEnv, createBetfairClient } from "./betfair/client";
+import { createRecorder, runBetfairSmoke, writeFixture } from "./betfair/smoke";
 import { createDailyTask } from "./daily-task";
 import { getWorkerDb } from "./db";
 import { createPgJobQueue } from "./jobs/queue";
@@ -89,6 +91,28 @@ function main(): void {
   loop.start();
 }
 
+/** `npm run worker -- betfair:smoke [--record]`: one-off live check, no database needed. */
+async function betfairSmoke(args: string[]): Promise<void> {
+  const env = exitOnInvalidEnv(() => loadWorkerEnv());
+  const record = args.includes("--record");
+  const recorder = createRecorder(fetch);
+  const client = createBetfairClient({
+    credentials: betfairCredentialsFromEnv(env),
+    log: createLogger("betfair"),
+    fetch: record ? recorder.fetch : fetch,
+  });
+  try {
+    await runBetfairSmoke({
+      client,
+      out: (line) => console.log(line),
+      now: () => new Date(),
+      ...(record ? { record: writeFixture, take: recorder.take } : {}),
+    });
+  } finally {
+    await client.logout();
+  }
+}
+
 process.on("unhandledRejection", (reason) => {
   log.fatal(
     { error: reason instanceof Error ? reason.message : String(reason) },
@@ -97,4 +121,18 @@ process.on("unhandledRejection", (reason) => {
   process.exit(1);
 });
 
-main();
+const [command, ...args] = process.argv.slice(2);
+if (command === undefined) {
+  main();
+} else if (command === "betfair:smoke") {
+  betfairSmoke(args).catch((error: unknown) => {
+    log.error(
+      { error: error instanceof Error ? error.message : String(error) },
+      "betfair smoke failed",
+    );
+    process.exitCode = 1;
+  });
+} else {
+  log.error({ command }, "unknown worker command (known: betfair:smoke)");
+  process.exitCode = 2;
+}

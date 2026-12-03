@@ -1,0 +1,692 @@
+[
+  {
+    "marketId": "1.265892446",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-03T20:00:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-03T20:00:00.000Z",
+      "suspendTime": "2026-12-03T20:00:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 231257.87,
+    "runners": [
+      {
+        "selectionId": 48224,
+        "runnerName": "Tottenham",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "48224"
+        }
+      },
+      {
+        "selectionId": 56764,
+        "runnerName": "Fulham",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "56764"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36348361",
+      "name": "Tottenham v Fulham",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-03T20:00:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.266243724",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-05T12:30:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-05T12:30:00.000Z",
+      "suspendTime": "2026-12-05T12:30:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 10299.08,
+    "runners": [
+      {
+        "selectionId": 55190,
+        "runnerName": "Chelsea",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "55190"
+        }
+      },
+      {
+        "selectionId": 56323,
+        "runnerName": "Liverpool",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "56323"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36381343",
+      "name": "Chelsea v Liverpool",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T12:30:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.266244013",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-05T15:00:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-05T15:00:00.000Z",
+      "suspendTime": "2026-12-05T15:00:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 25437.31,
+    "runners": [
+      {
+        "selectionId": 48351,
+        "runnerName": "Man Utd",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "48351"
+        }
+      },
+      {
+        "selectionId": 48043,
+        "runnerName": "Coventry",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "48043"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36381287",
+      "name": "Man Utd v Coventry",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T15:00:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.266255883",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-05T15:00:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-05T15:00:00.000Z",
+      "suspendTime": "2026-12-05T15:00:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 6991.25,
+    "runners": [
+      {
+        "selectionId": 1141,
+        "runnerName": "Bournemouth",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "1141"
+        }
+      },
+      {
+        "selectionId": 70385,
+        "runnerName": "Hull",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "70385"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36381682",
+      "name": "Bournemouth v Hull",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T15:00:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.266255632",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-05T15:00:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-05T15:00:00.000Z",
+      "suspendTime": "2026-12-05T15:00:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 12793.59,
+    "runners": [
+      {
+        "selectionId": 48317,
+        "runnerName": "Leeds",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "48317"
+        }
+      },
+      {
+        "selectionId": 48324,
+        "runnerName": "Ipswich",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "48324"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36381686",
+      "name": "Leeds v Ipswich",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T15:00:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.266243372",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-05T15:00:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-05T15:00:00.000Z",
+      "suspendTime": "2026-12-05T15:00:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 4163.1,
+    "runners": [
+      {
+        "selectionId": 63908,
+        "runnerName": "Aston Villa",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "63908"
+        }
+      },
+      {
+        "selectionId": 62523,
+        "runnerName": "Crystal Palace",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "62523"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36381371",
+      "name": "Aston Villa v Crystal Palace",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T15:00:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.266255492",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-05T17:30:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-05T17:30:00.000Z",
+      "suspendTime": "2026-12-05T17:30:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 1278.81,
+    "runners": [
+      {
+        "selectionId": 39674645,
+        "runnerName": "Nottm Forest",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "39674645"
+        }
+      },
+      {
+        "selectionId": 18567,
+        "runnerName": "Brighton",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "18567"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36381692",
+      "name": "Nottm Forest v Brighton",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T17:30:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.266243122",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-05T20:00:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-05T20:00:00.000Z",
+      "suspendTime": "2026-12-05T20:00:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 4992.38,
+    "runners": [
+      {
+        "selectionId": 78864,
+        "runnerName": "Brentford",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "78864"
+        }
+      },
+      {
+        "selectionId": 47999,
+        "runnerName": "Man City",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "47999"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36381375",
+      "name": "Brentford v Man City",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-05T20:00:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.266242864",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-06T14:00:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-06T14:00:00.000Z",
+      "suspendTime": "2026-12-06T14:00:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 10851.28,
+    "runners": [
+      {
+        "selectionId": 25422,
+        "runnerName": "Newcastle",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "25422"
+        }
+      },
+      {
+        "selectionId": 62783,
+        "runnerName": "Sunderland",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "62783"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36381379",
+      "name": "Newcastle v Sunderland",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-06T14:00:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.266256458",
+    "marketName": "Match Odds",
+    "marketStartTime": "2026-12-06T14:00:00.000Z",
+    "description": {
+      "persistenceEnabled": true,
+      "bspMarket": true,
+      "marketTime": "2026-12-06T14:00:00.000Z",
+      "suspendTime": "2026-12-06T14:00:00.000Z",
+      "bettingType": "ODDS",
+      "turnInPlayEnabled": true,
+      "marketType": "MATCH_ODDS",
+      "regulator": "MALTA LOTTERIES AND GAMBLING AUTHORITY",
+      "marketBaseRate": 6,
+      "discountAllowed": false,
+      "wallet": "UK wallet",
+      "rules": "<!--Football - Match Odds --><br>Predict the result of this match.<br> All bets apply to Full Time according to the match officials, plus any stoppage time. Extra-time/penalty shoot-outs are not included.<br><br></b>For further information please see <a href=http://content.betfair.com/aboutus/content.asp?sWhichKey=Rules%20and%20Regulations#undefined.do style=color:0163ad; text-decoration: underline; target=_blank>Rules & Regs<br><br>\n",
+      "rulesHasDate": true,
+      "priceLadderDescription": {
+        "type": "CLASSIC"
+      },
+      "betDelayModels": ["PASSIVE", "DYNAMIC"]
+    },
+    "totalMatched": 552.65,
+    "runners": [
+      {
+        "selectionId": 56343,
+        "runnerName": "Everton",
+        "handicap": 0,
+        "sortPriority": 1,
+        "metadata": {
+          "runnerId": "56343"
+        }
+      },
+      {
+        "selectionId": 56764,
+        "runnerName": "Fulham",
+        "handicap": 0,
+        "sortPriority": 2,
+        "metadata": {
+          "runnerId": "56764"
+        }
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0,
+        "sortPriority": 3,
+        "metadata": {
+          "runnerId": "58805"
+        }
+      }
+    ],
+    "eventType": {
+      "id": "1",
+      "name": "Soccer"
+    },
+    "competition": {
+      "id": "10932509",
+      "name": "English Premier League"
+    },
+    "event": {
+      "id": "36381695",
+      "name": "Everton v Fulham",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2026-12-06T14:00:00.000Z"
+    }
+  }
+]
